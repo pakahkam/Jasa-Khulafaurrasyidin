@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Khulafaurrasyidin untuk Dunia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-button.active {
+            background-color: #166534;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.2);
+            background-color: #16a34a;
+        }
+        .timeline-item:hover .timeline-content {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+    <!-- Chosen Palette: Warm Neutral (Stone) with Green Accent -->
+    <!-- Application Structure Plan: Desain aplikasi ini adalah "Eksplorasi Profil Interaktif". Karena materi sumber (buku teks) bersifat kualitatif dan biografi, struktur dashboard tidak cocok. Aplikasi ini mengubah daftar statis jasa-jasa menjadi pengalaman yang terfokus pada pengguna. Struktur intinya adalah: 1. Pengantar Kontekstual. 2. Linimasa HTML/CSS sederhana untuk menunjukkan urutan suksesi. 3. Visualisasi data (Chart.js Bar Chart) untuk membandingkan satu-satunya data kuantitatif yang mudah diekstrak: lama masa jabatan. Ini memberikan konteks visual. 4. Inti aplikasi: "Tab Interface" (Navigasi Tombol). Ini adalah interaksi utama, memungkinkan pengguna untuk secara aktif memilih dan memuat profil serta daftar jasa dari satu khalifah pada satu waktu. Struktur ini menghindari halaman yang panjang dan penuh teks, mendorong eksplorasi (progressive disclosure), dan membuat perbandingan menjadi lebih mudah bagi pengguna. Alur pengguna adalah dari gambaran umum (linimasa, grafik) ke detail spesifik (konten tab). -->
+    <!-- Visualization & Content Choices: 1. Info: Urutan Suksesi -> Goal: Mengatur -> Viz: Linimasa HTML/CSS (4 blok flex) -> Interaksi: Hover highlight -> Justifikasi: Pengantar visual yang jelas tanpa SVG. 2. Info: Lama Masa Jabatan (Tahun) -> Goal: Membandingkan -> Viz: Bar Chart (Chart.js Canvas) -> Interaksi: Tooltip hover -> Justifikasi: Memberikan satu-satunya perbandingan kuantitatif, menambah dimensi visual pada teks. 3. Info: Jasa/Kontribusi spesifik per Khalifah -> Goal: Menginformasikan/Mengeksplorasi (Drill-down) -> Viz: Konten Teks Terstruktur (HTML/JS) -> Interaksi: Klik Tombol Tab (JS) untuk menampilkan/menyembunyikan div konten yang relevan -> Justifikasi: Metode paling efektif untuk menyajikan 4 blok teks padat dalam satu SPA, memberi pengguna kontrol penuh atas informasi yang mereka lihat. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <main class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-10 md:mb-16">
+            <h1 class="text-3xl md:text-5xl font-bold text-green-800 mb-3">Jasa Khulafaurrasyidin untuk Dunia</h1>
+            <p class="text-lg md:text-xl text-stone-600">Meneladani Kontribusi Empat Pemimpin Bijaksana</p>
+        </header>
+
+        <section class="mb-12 bg-white p-6 md:p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-semibold text-green-700 mb-4">Siapakah Khulafaurrasyidin?</h2>
+            <p class="text-base md:text-lg leading-relaxed text-stone-700">
+                Khulafaurrasyidin (bentuk jamak dari al-khalifah ar-rasyid) adalah gelar yang diberikan kepada empat sahabat Nabi Muhammad saw. yang terpilih menjadi pemimpin umat Islam setelah beliau wafat. Mereka adalah "para pengganti yang mendapat petunjuk". Kepemimpinan mereka dikenal karena kesederhanaan, keadilan, dan komitmen penuh pada ajaran Islam. Aplikasi interaktif ini akan membantu Anda menjelajahi jasa dan kontribusi utama mereka bagi peradaban dunia, berdasarkan materi yang relevan.
+            </p>
+        </section>
+
+        <section class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-3xl font-semibold text-green-700 mb-8 text-center">Linimasa Kepemimpinan</h2>
+            <div class="flex flex-col md:flex-row justify-between gap-4">
+                
+                <div class="timeline-item w-full md:w-1/4 p-4 text-center transition-all duration-300">
+                    <div class="flex justify-center items-center mb-3">
+                        <div class="timeline-dot w-8 h-8 bg-green-700 text-white flex items-center justify-center rounded-full font-bold text-lg transition-all duration-300">1</div>
+                    </div>
+                    <div class="timeline-content transition-transform duration-300">
+                        <h3 class="font-bold text-xl text-stone-900">Abu Bakar</h3>
+                        <p class="text-sm text-stone-600">Ash-Shiddiq</p>
+                        <p class="text-xs text-stone-500 mt-1">(632-634 M)</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center text-stone-400 text-2xl">→</div>
+
+                <div class="timeline-item w-full md:w-1/4 p-4 text-center transition-all duration-300">
+                    <div class="flex justify-center items-center mb-3">
+                        <div class="timeline-dot w-8 h-8 bg-green-700 text-white flex items-center justify-center rounded-full font-bold text-lg transition-all duration-300">2</div>
+                    </div>
+                    <div class="timeline-content transition-transform duration-300">
+                        <h3 class="font-bold text-xl text-stone-900">Umar bin Khattab</h3>
+                        <p class="text-sm text-stone-600">Al-Faruq</p>
+                        <p class="text-xs text-stone-500 mt-1">(634-644 M)</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center text-stone-400 text-2xl">→</div>
+
+                <div class="timeline-item w-full md:w-1/4 p-4 text-center transition-all duration-300">
+                    <div class="flex justify-center items-center mb-3">
+                        <div class="timeline-dot w-8 h-8 bg-green-700 text-white flex items-center justify-center rounded-full font-bold text-lg transition-all duration-300">3</div>
+                    </div>
+                    <div class="timeline-content transition-transform duration-300">
+                        <h3 class="font-bold text-xl text-stone-900">Utsman bin Affan</h3>
+                        <p class="text-sm text-stone-600">Dzun Nurain</p>
+                        <p class="text-xs text-stone-500 mt-1">(644-656 M)</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center text-stone-400 text-2xl">→</div>
+
+                <div class="timeline-item w-full md:w-1/4 p-4 text-center transition-all duration-300">
+                    <div class="flex justify-center items-center mb-3">
+                        <div class="timeline-dot w-8 h-8 bg-green-700 text-white flex items-center justify-center rounded-full font-bold text-lg transition-all duration-300">4</div>
+                    </div>
+                    <div class="timeline-content transition-transform duration-300">
+                        <h3 class="font-bold text-xl text-stone-900">Ali bin Abi Thalib</h3>
+                        <p class="text-sm text-stone-600">Karramallahu Wajhah</p>
+                        <p class="text-xs text-stone-500 mt-1">(656-661 M)</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="mb-12 md:mb-16 bg-white p-6 md:p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl md:text-3xl font-semibold text-green-700 mb-4 text-center">Perbandingan Masa Jabatan</h2>
+            <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">
+                Lama masa jabatan setiap khalifah bervariasi. Grafik batang ini memvisualisasikan durasi kepemimpinan mereka, yang memberikan konteks terhadap banyaknya kontribusi yang dapat mereka wariskan selama periode tersebut.
+            </p>
+            <div class="chart-container">
+                <canvas id="reignChart"></canvas>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-semibold text-green-700 mb-4 text-center">Jelajahi Jasa Para Khalifah</h2>
+            <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">
+                Setiap khalifah memiliki jasa dan kontribusi unik yang membentuk peradaban Islam dan dunia. Klik nama di bawah ini untuk melihat rincian jasa-jasa utama mereka.
+            </p>
+            
+            <div id="tab-buttons" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+                <button data-tab="abu-bakar" class="tab-button w-full sm:w-auto text-lg py-3 px-6 rounded-lg font-semibold bg-white text-green-800 shadow-md hover:shadow-lg hover:bg-green-50 transition-all duration-300">Abu Bakar</button>
+                <button data-tab="umar" class="tab-button w-full sm:w-auto text-lg py-3 px-6 rounded-lg font-semibold bg-white text-green-800 shadow-md hover:shadow-lg hover:bg-green-50 transition-all duration-300">Umar bin Khattab</button>
+                <button data-tab="utsman" class="tab-button w-full sm:w-auto text-lg py-3 px-6 rounded-lg font-semibold bg-white text-green-800 shadow-md hover:shadow-lg hover:bg-green-50 transition-all duration-300">Utsman bin Affan</button>
+                <button data-tab="ali" class="tab-button w-full sm:w-auto text-lg py-3 px-6 rounded-lg font-semibold bg-white text-green-800 shadow-md hover:shadow-lg hover:bg-green-50 transition-all duration-300">Ali bin Abi Thalib</button>
+            </div>
+            
+            <div id="tab-content-container" class="min-h-[300px]">
+                
+                <div id="abu-bakar" class="tab-content bg-white p-6 md:p-8 rounded-xl shadow-lg border-t-4 border-green-700">
+                    <h3 class="text-2xl font-bold text-stone-900 mb-4">Abu Bakar Ash-Shiddiq</h3>
+                    <p class="text-stone-600 mb-6">Khalifah pertama yang melanjutkan kepemimpinan setelah wafatnya Nabi Muhammad saw. dengan fokus utama menjaga persatuan dan keutuhan umat.</p>
+                    <h4 class="text-xl font-semibold text-green-700 mb-3">Jasa dan Kontribusi Utama:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-stone-700 text-base md:text-lg">
+                        <li><strong>Memerangi Kaum Murtad (Perang Riddah):</strong> Menegakkan kembali otoritas Islam dan memberantas nabi-nabi palsu yang muncul setelah wafatnya Rasulullah.</li>
+                        <li><strong>Kodifikasi Al-Qur'an (Tahap Awal):</strong> Memulai proyek pengumpulan ayat-ayat Al-Qur'an yang tercecer menjadi satu naskah atas usulan Umar bin Khattab.</li>
+                        <li><strong>Perluasan Wilayah:</strong> Memulai ekspedisi militer untuk perluasan dakwah Islam ke wilayah Syam (Suriah) dan Persia.</li>
+                        <li><strong>Membangun Baitul Mal:</strong> Melembagakan kas negara (baitul mal) untuk mengelola keuangan umat secara transparan.</li>
+                    </ul>
+                </div>
+                
+                <div id="umar" class="tab-content bg-white p-6 md:p-8 rounded-xl shadow-lg border-t-4 border-green-700">
+                    <h3 class="text-2xl font-bold text-stone-900 mb-4">Umar bin Khattab</h3>
+                    <p class="text-stone-600 mb-6">Dikenal dengan julukan "Al-Faruq" (Pembeda), ia adalah arsitek utama negara Islam yang modern, adil, dan terstruktur.</p>
+                    <h4 class="text-xl font-semibold text-green-700 mb-3">Jasa dan Kontribusi Utama:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-stone-700 text-base md:text-lg">
+                        <li><strong>Penetapan Kalender Hijriah:</strong> Memulai sistem penanggalan Islam yang didasarkan pada hijrah Nabi, yang masih digunakan hingga kini.</li>
+                        <li><strong>Pembentukan Departemen (Diwan):</strong> Mendirikan berbagai departemen administrasi negara (diwan), seperti Diwan al-Jund (militer) dan Diwan al-Kharaj (pajak).</li>
+                        <li><strong>Perluasan Wilayah Masif:</strong> Membebaskan wilayah-wilayah strategis dunia seperti Persia, Mesir, Syam, dan Yerusalem.</li>
+                        <li><strong>Membangun Kota-Kota Baru:</strong> Mendirikan kota-kota garnisun seperti Basra, Kufah, dan Fustat sebagai pusat administrasi dan militer baru.</li>
+                        <li><strong>Sistem Jaminan Sosial:</strong> Memberikan tunjangan dari baitul mal untuk rakyat, termasuk non-muslim dan orang tua.</li>
+                    </ul>
+                </div>
+                
+                <div id="utsman" class="tab-content bg-white p-6 md:p-8 rounded-xl shadow-lg border-t-4 border-green-700">
+                    <h3 class="text-2xl font-bold text-stone-900 mb-4">Utsman bin Affan</h3>
+                    <p class="text-stone-600 mb-6">Dikenal kedermawanannya dan perannya dalam menyatukan umat melalui standarisasi teks Al-Qur'an.</p>
+                    <h4 class="text-xl font-semibold text-green-700 mb-3">Jasa dan Kontribusi Utama:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-stone-700 text-base md:text-lg">
+                        <li><strong>Standarisasi Al-Qur'an (Mushaf Utsmani):</strong> Membentuk tim untuk menyalin ulang dan membukukan Al-Qur'an dalam satu dialek (Quraisy) dan mengirimkannya ke seluruh penjuru negeri untuk menyatukan bacaan.</li>
+                        <li><strong>Pembangunan Armada Laut Islam:</strong> Membangun angkatan laut pertama dalam sejarah Islam untuk melindungi wilayah di Mediterania.</li>
+                        <li><strong>Renovasi dan Perluasan Masjid:</strong> Memperluas dan memperindah Masjid Nabawi di Madinah dan Masjidil Haram di Mekah.</li>
+                        <li><strong>Perluasan Wilayah Lanjutan:</strong> Melanjutkan perluasan wilayah hingga ke Kaukasus, Khurasan, dan sebagian wilayah Afrika Utara.</li>
+                    </ul>
+                </div>
+                
+                <div id="ali" class="tab-content bg-white p-6 md:p-8 rounded-xl shadow-lg border-t-4 border-green-700">
+                    <h3 class="text-2xl font-bold text-stone-900 mb-4">Ali bin Abi Thalib</h3>
+                    <p class="text-stone-600 mb-6">Khalifah yang dikenal karena kecerdasan, keberanian, dan penguasaan ilmunya. Masa pemerintahannya diwarnai ujian berat berupa konflik internal.</p>
+                    <h4 class="text-xl font-semibold text-green-700 mb-3">Jasa dan Kontribusi Utama:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-stone-700 text-base md:text-lg">
+                        <li><strong>Penegakan Keadilan:</strong> Berusaha keras mengganti pejabat-pejabat yang dianggap korup dan tidak adil untuk membersihkan pemerintahan.</li>
+                        <li><strong>Memindahkan Ibu Kota:</strong> Memindahkan pusat pemerintahan dari Madinah ke Kufah (Irak) karena alasan strategis dan politik.</li>
+                        <li><strong>Pengembangan Ilmu Tata Bahasa (Nahwu):</strong> Memerintahkan Abul Aswad ad-Duali untuk merumuskan dasar-dasar ilmu tata bahasa Arab (Nahwu) guna menjaga kemurnian Al-Qur'an.</li>
+                        <li><strong>Menghadapi Fitnah Internal:</strong> Menghabiskan sebagian besar masa pemerintahannya untuk mengatasi perpecahan dan pemberontakan internal (Perang Jamal, Perang Siffin).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 md:mt-16 pt-8 border-t border-stone-200">
+            <p class="text-stone-500 text-sm">Aplikasi interaktif ini dirangkum dan diadaptasi dari materi Pendidikan Agama Islam dan Budi Pekerti untuk SD/MI.</p>
+            <p class="text-stone-400 text-xs mt-2">Dibuat sebagai alat bantu belajar interaktif.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const tabButtonsContainer = document.getElementById('tab-buttons');
+            const tabButtons = tabButtonsContainer.querySelectorAll('.tab-button');
+            const tabContents = document.getElementById('tab-content-container').querySelectorAll('.tab-content');
+            
+            function showTab(tabId) {
+                tabContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+                
+                tabButtons.forEach(button => {
+                    button.classList.remove('active');
+                });
+                
+                const contentToShow = document.getElementById(tabId);
+                if (contentToShow) {
+                    contentToShow.style.display = 'block';
+                }
+                
+                const buttonToActivate = tabButtonsContainer.querySelector(`[data-tab="${tabId}"]`);
+                if (buttonToActivate) {
+                    buttonToActivate.classList.add('active');
+                }
+            }
+            
+            tabButtonsContainer.addEventListener('click', function(event) {
+                const button = event.target.closest('.tab-button');
+                if (button && !button.classList.contains('active')) {
+                    const tabId = button.getAttribute('data-tab');
+                    showTab(tabId);
+                }
+            });
+            
+            showTab('abu-bakar');
+
+            const ctx = document.getElementById('reignChart').getContext('2d');
+            const reignChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Abu Bakar', 'Umar bin Khattab', 'Utsman bin Affan', 'Ali bin Abi Thalib'],
+                    datasets: [{
+                        label: 'Masa Jabatan (Tahun)',
+                        data: [2, 10, 12, 5],
+                        backgroundColor: [
+                            'rgba(28, 100, 50, 0.6)',
+                            'rgba(22, 163, 74, 0.6)',
+                            'rgba(74, 222, 128, 0.6)',
+                            'rgba(134, 239, 172, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(28, 100, 50, 1)',
+                            'rgba(22, 163, 74, 1)',
+                            'rgba(74, 222, 128, 1)',
+                            'rgba(134, 239, 172, 1)'
+                        ],
+                        borderWidth: 1.5,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            backgroundColor: '#166534',
+                            titleFont: { weight: 'bold' },
+                            bodyFont: { weight: 'bold' },
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: ${context.parsed.y} tahun`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Lama Jabatan (Tahun)',
+                                font: {
+                                    weight: '600',
+                                    size: 14
+                                },
+                                color: '#44403c'
+                            },
+                            grid: {
+                                color: '#e7e5e4'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                autoSkip: false,
+                                maxRotation: 0,
+                                minRotation: 0,
+                                callback: function(value, index, values) {
+                                    const label = this.getLabelForValue(value);
+                                    if (label.length > 10) {
+                                        return label.split(' ').slice(0, 2).join(' ');
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
